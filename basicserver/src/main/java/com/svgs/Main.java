@@ -1,14 +1,24 @@
 package com.svgs;
 
-import static spark.Spark.*;
+import com.google.gson.Gson;
+import com.svgs.gameLogic.Manager;
+
+import static spark.Spark.before;
+import static spark.Spark.get;
+import static spark.Spark.options;
+import static spark.Spark.port;
 
 public class Main {
 
+    private static final Gson gson = new Gson();
+
     public static void main(String[] args) {
+        port(4567);
         disableCORS();
-
+        get("api/initialize_user", "application/json", (request, response) -> {
+            return gson.toJson(Manager.createUser());
+        });
         
-
     }
 
     public static void disableCORS() {
