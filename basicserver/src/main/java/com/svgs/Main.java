@@ -1,20 +1,24 @@
 package com.svgs;
 
-import com.svgs.model.Category;
+import com.google.gson.Gson;
+import com.svgs.gameLogic.Manager;
 
 import static spark.Spark.before;
+import static spark.Spark.get;
 import static spark.Spark.options;
+import static spark.Spark.port;
 
 public class Main {
 
-    public static void main(String[] args) {
-        //disableCORS();
-        Category[] cats = com.svgs.api.JAPI.getGame();
-        for (Category cat : cats) {
-            cat.print();
-        }
-        
+    private static final Gson gson = new Gson();
 
+    public static void main(String[] args) {
+        port(4567);
+        disableCORS();
+        get("api/initialize_user", "application/json", (request, response) -> {
+            return gson.toJson(Manager.createUser());
+        });
+        
     }
 
     public static void disableCORS() {

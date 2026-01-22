@@ -10,10 +10,10 @@ module com.svgs
     requires org.apache.commons.text;
     requires org.apache.commons.lang3;
     requires org.apache.commons.csv;
+    requires org.slf4j.simple;
     requires spark.core;
-
     opens com.svgs to javafx.fxml, com.google.gson;
-    opens com.svgs.dtos to com.google.gson;
+    opens com.svgs.model to com.google.gson;
 
     exports com.svgs;
 }
